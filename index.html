@@ -113,6 +113,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:14p
 .kum summary{font-weight:600}
 .mig{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
 .mig h4{margin:6px 0 0;font-size:15px}
+.newp{background:var(--soft);border-radius:12px;padding:4px 14px 14px;margin-top:8px}
 .status{font-size:14px;color:#d9d2c0;margin:-10px 0 14px}
 </style>
 </head>
@@ -161,10 +162,20 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:14p
     <div class="panel">
       <h3 id="ftitle">Add a person</h3>
       <form id="pform">
-        <label for="fn" data-i18n="name">Name</label><input id="fn" required>
+        <div class="grid2"><div><label for="fn" data-i18n="first">First name</label><input id="fn" required autocomplete="off"></div><div><label for="fsn" data-i18n="surname">Surname</label><input id="fsn" autocomplete="off"></div></div>
         <label for="fg" data-i18n="gender">Gender</label><select id="fg"><option value="m" data-i18n="male">Male</option><option value="f" data-i18n="female">Female</option></select>
         <label for="ff" data-i18n="father">Father</label><select id="ff"></select>
+        <div class="newp" id="nfa" hidden>
+          <p class="small">New father. His mutupo becomes this person's mutupo.</p>
+          <div class="grid2"><div><label for="nfaf">Father's first name</label><input id="nfaf" autocomplete="off"></div><div><label for="nfas">Father's surname</label><input id="nfas" autocomplete="off"></div></div>
+          <div class="grid2"><div><label for="nfat">His mutupo</label><select id="nfat"></select></div><div><label for="nfac">His chidawo</label><input id="nfac" list="nfacl"><datalist id="nfacl"></datalist></div></div>
+        </div>
         <label for="fm" data-i18n="mother">Mother</label><select id="fm"></select>
+        <div class="newp" id="nmo" hidden>
+          <p class="small">New mother. Her mutupo is used in the marriage check.</p>
+          <div class="grid2"><div><label for="nmof">Mother's first name</label><input id="nmof" autocomplete="off"></div><div><label for="nmos">Mother's surname</label><input id="nmos" autocomplete="off"></div></div>
+          <div class="grid2"><div><label for="nmot">Her mutupo</label><select id="nmot"></select></div><div><label for="nmoc">Her chidawo</label><input id="nmoc" list="nmocl"><datalist id="nmocl"></datalist></div></div>
+        </div>
         <label for="ft" data-i18n="mutupo_lbl">Mutupo (used when no father is in the tree)</label><select id="ft"></select>
         <label for="fc" data-i18n="chidawo">Chidawo</label><input id="fc" list="cdl"><datalist id="cdl"></datalist>
         <label data-i18n="praise_lbl">Praise names your family uses</label>
@@ -221,9 +232,9 @@ let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;cle
 
 /* ---------- languages (Shona and Ndebele are drafts for review) ---------- */
 const T={
- en:{title:'Dzimbahwe Totems',tagline:'Clan totems and the relationships they carry: who is hama, who is sekuru, and whether two people can marry.',tab_match:'Marriage check',tab_kin:'Kinship finder',tab_tree:'Family tree',tab_totems:'Mitupo',h_match:'Can these two marry?',h_kin:'How are we related?',name:'Name',gender:'Gender',male:'Male',female:'Female',father:'Father',mother:'Mother',mutupo:'Mutupo',mutupo_lbl:'Mutupo (used when no father is in the tree)',chidawo:'Chidawo',praise_lbl:'Praise names your family uses',add:'Add',new:'New',delete:'Delete',save:'Save changes',add_person:'Add person',edit:'Edit',not_in_tree:'Not in tree',choose:'Choose',signin:'Sign in',signout:'Sign out',signup:'Create account',email:'Email',password:'Password',family:'Family',new_family:'Start a new family',join:'Join a family',code:'Invite code',copy:'Copy',kumusha:'Kumusha (where your people live)',province:'Province',district:'District',chief:'Ishe (chief)',sabhuku:'Sabhuku (headman)',village:'Village',migrations:'Earlier homes (up to 3, oldest first)'},
- sn:{title:'Mitupo',tagline:'Mitupo nezvidawo, uye ukama hwatinohwo: ndiani hama, ndiani sekuru, uye kana vanhu vaviri vachigona kuroorana.',tab_match:'Kuroorana',tab_kin:'Ukama',tab_tree:'Dzinza remhuri',tab_totems:'Mitupo',h_match:'Vanogona kuroorana here?',h_kin:'Tine ukama hupi?',name:'Zita',gender:'Murume kana mukadzi',male:'Murume',female:'Mukadzi',father:'Baba',mother:'Amai',mutupo:'Mutupo',mutupo_lbl:'Mutupo (kana baba vasiri mudzinza)',chidawo:'Chidawo',praise_lbl:'Mazita ekurumbidza emhuri yenyu',add:'Wedzera',new:'Mutsva',delete:'Bvisa',save:'Chengetedza',add_person:'Wedzera munhu',edit:'Gadzirisa',not_in_tree:'Havapo mudzinza',choose:'Sarudza',signin:'Pinda',signout:'Buda',signup:'Vhura akaundi',email:'Email',password:'Pasiwedhi',family:'Mhuri',new_family:'Tanga mhuri itsva',join:'Pinda mumhuri',code:'Kodhi yekukoka',copy:'Kopa',kumusha:'Kumusha',province:'Purovhinzi',district:'Dunhu',chief:'Ishe',sabhuku:'Sabhuku',village:'Musha',migrations:'Kwamaibva (kusvika katatu, kwekutanga pakutanga)'},
- nd:{title:'Izibongo',tagline:'Izibongo lezithakazelo, lobuhlobo obulandelayo: ngubani isihlobo, ngubani umalume, lokuthi abantu ababili bangathathana yini.',tab_match:'Umtshado',tab_kin:'Ubuhlobo',tab_tree:'Usapho',tab_totems:'Izibongo',h_match:'Bangathathana yini?',h_kin:'Sihlobene njani?',name:'Ibizo',gender:'Owesilisa kumbe owesifazana',male:'Owesilisa',female:'Owesifazana',father:'Ubaba',mother:'Umama',mutupo:'Isibongo',mutupo_lbl:'Isibongo (nxa ubaba engekho)',chidawo:'Chidawo',praise_lbl:'Izithakazelo zosapho lwakho',add:'Engeza',new:'Okutsha',delete:'Susa',save:'Gcina',add_person:'Engeza umuntu',edit:'Lungisa',not_in_tree:'Kakho',choose:'Khetha',signin:'Ngena',signout:'Phuma',signup:'Vula i-akhawunti',email:'Email',password:'Iphasiwedi',family:'Usapho',new_family:'Qala usapho olutsha',join:'Joyina usapho',code:'Ikhodi yokumema',copy:'Khophela',kumusha:'Ekhaya',province:'Isabelo',district:'Isiqinti',chief:'Inkosi',sabhuku:'Isabhuku',village:'Umzi',migrations:'Lapho elasuka khona (kuze kube ngu-3)'}
+ en:{title:'Dzimbahwe Totems',tagline:'Clan totems and the relationships they carry: who is hama, who is sekuru, and whether two people can marry.',tab_match:'Marriage check',tab_kin:'Kinship finder',tab_tree:'Family tree',tab_totems:'Mitupo',h_match:'Can these two marry?',h_kin:'How are we related?',name:'Name',first:'First name',surname:'Surname',gender:'Gender',male:'Male',female:'Female',father:'Father',mother:'Mother',mutupo:'Mutupo',mutupo_lbl:'Mutupo (used when no father is in the tree)',chidawo:'Chidawo',praise_lbl:'Praise names your family uses',add:'Add',new:'New',delete:'Delete',save:'Save changes',add_person:'Add person',edit:'Edit',not_in_tree:'Not in tree',choose:'Choose',signin:'Sign in',signout:'Sign out',signup:'Create account',email:'Email',password:'Password',family:'Family',new_family:'Start a new family',join:'Join a family',code:'Invite code',copy:'Copy',kumusha:'Kumusha (where your people live)',province:'Province',district:'District',chief:'Ishe (chief)',sabhuku:'Sabhuku (headman)',village:'Village',migrations:'Earlier homes (up to 3, oldest first)'},
+ sn:{title:'Mitupo',tagline:'Mitupo nezvidawo, uye ukama hwatinohwo: ndiani hama, ndiani sekuru, uye kana vanhu vaviri vachigona kuroorana.',tab_match:'Kuroorana',tab_kin:'Ukama',tab_tree:'Dzinza remhuri',tab_totems:'Mitupo',h_match:'Vanogona kuroorana here?',h_kin:'Tine ukama hupi?',name:'Zita',first:'Zita',surname:'Zita remhuri',gender:'Murume kana mukadzi',male:'Murume',female:'Mukadzi',father:'Baba',mother:'Amai',mutupo:'Mutupo',mutupo_lbl:'Mutupo (kana baba vasiri mudzinza)',chidawo:'Chidawo',praise_lbl:'Mazita ekurumbidza emhuri yenyu',add:'Wedzera',new:'Mutsva',delete:'Bvisa',save:'Chengetedza',add_person:'Wedzera munhu',edit:'Gadzirisa',not_in_tree:'Havapo mudzinza',choose:'Sarudza',signin:'Pinda',signout:'Buda',signup:'Vhura akaundi',email:'Email',password:'Pasiwedhi',family:'Mhuri',new_family:'Tanga mhuri itsva',join:'Pinda mumhuri',code:'Kodhi yekukoka',copy:'Kopa',kumusha:'Kumusha',province:'Purovhinzi',district:'Dunhu',chief:'Ishe',sabhuku:'Sabhuku',village:'Musha',migrations:'Kwamaibva (kusvika katatu, kwekutanga pakutanga)'},
+ nd:{title:'Izibongo',tagline:'Izibongo lezithakazelo, lobuhlobo obulandelayo: ngubani isihlobo, ngubani umalume, lokuthi abantu ababili bangathathana yini.',tab_match:'Umtshado',tab_kin:'Ubuhlobo',tab_tree:'Usapho',tab_totems:'Izibongo',h_match:'Bangathathana yini?',h_kin:'Sihlobene njani?',name:'Ibizo',first:'Ibizo',surname:'Isibongo sosapho',gender:'Owesilisa kumbe owesifazana',male:'Owesilisa',female:'Owesifazana',father:'Ubaba',mother:'Umama',mutupo:'Isibongo',mutupo_lbl:'Isibongo (nxa ubaba engekho)',chidawo:'Chidawo',praise_lbl:'Izithakazelo zosapho lwakho',add:'Engeza',new:'Okutsha',delete:'Susa',save:'Gcina',add_person:'Engeza umuntu',edit:'Lungisa',not_in_tree:'Kakho',choose:'Khetha',signin:'Ngena',signout:'Phuma',signup:'Vula i-akhawunti',email:'Email',password:'Iphasiwedi',family:'Usapho',new_family:'Qala usapho olutsha',join:'Joyina usapho',code:'Ikhodi yokumema',copy:'Khophela',kumusha:'Ekhaya',province:'Isabelo',district:'Isiqinti',chief:'Inkosi',sabhuku:'Isabhuku',village:'Umzi',migrations:'Lapho elasuka khona (kuze kube ngu-3)'}
 };
 let lang=load('dzt.lang','');
 const t=k=>(T[lang]||T.en)[k]||T.en[k]||k;
@@ -316,14 +327,14 @@ let people=load('mitupo.people',null)||SAMPLE.map(p=>({...p}));
 const localPeople=()=>load('mitupo.people',null)||SAMPLE.map(p=>({...p}));
 const clanById=id=>REF.clans.find(c=>c.db===id);
 const loadPeople=async()=>{if(!user||!fam){people=user?[]:localPeople();return}
- const {data:ps,error}=await sb.from('people').select('id,full_name,gender,father_id,mother_id,clan_id,chidawo_id,chidawo_text,kumusha_village,kumusha_sabhuku,kumusha_chief,kumusha_district,kumusha_province').eq('family_id',fam).order('id');
+ const {data:ps,error}=await sb.from('people').select('id,full_name,first_name,surname,gender,father_id,mother_id,clan_id,chidawo_id,chidawo_text,kumusha_village,kumusha_sabhuku,kumusha_chief,kumusha_district,kumusha_province').eq('family_id',fam).order('id');
  if(error){toast('Could not load the family tree: '+error.message);people=[];return}
  const ids=ps.map(p=>p.id);let picks=[];
  let migs=[];if(ids.length){const r=await sb.from('person_praise_names').select('person_id,praise_id').in('person_id',ids);picks=r.data||[];const m=await sb.from('migrations').select('*').in('person_id',ids).order('step');migs=m.data||[]}
  const pname={};for(const k in REF.praise)for(const x of REF.praise[k])if(x.id)pname[x.id]=x.name;
  const zname={};for(const z of Object.values(REF.subs).flat())zname[z.id]=z.n;
  for(const c of REF.clans)for(const [n,id] of Object.entries(c.zv)){const real=c.cd.find(x=>keyOf(x)===n);zname[id]=real||n}
- people=ps.map(p=>({id:String(p.id),name:p.full_name,g:p.gender,fa:p.father_id?String(p.father_id):undefined,mo:p.mother_id?String(p.mother_id):undefined,
+ people=ps.map(p=>({id:String(p.id),name:p.full_name,first:p.first_name||p.full_name,sur:p.surname||'',g:p.gender,fa:p.father_id?String(p.father_id):undefined,mo:p.mother_id?String(p.mother_id):undefined,
   t:clanById(p.clan_id)?.id||'',c:zname[p.chidawo_id]||p.chidawo_text||'',pr:picks.filter(x=>x.person_id===p.id).map(x=>pname[x.praise_id]).filter(Boolean),
   k:Object.fromEntries(KF.map(f=>[f,p['kumusha_'+f]||''])),mg:migs.filter(x=>x.person_id===p.id).map(x=>({...x}))}))};
 const praiseId=async(tid,name)=>{const c=REF.clans.find(c=>c.id===tid);if(!c||!c.db)return null;
@@ -332,9 +343,10 @@ const praiseId=async(tid,name)=>{const c=REF.clans.find(c=>c.id===tid);if(!c||!c
  if(r.error){r=await sb.from('praise_names').select('id').eq('clan_id',c.db).eq('name',name).maybeSingle()}
  if(!r.data)return null;(REF.praise[tid]=REF.praise[tid]||[]).push({id:r.data.id,name,in:[],src:'user'});return r.data.id};
 const savePerson=async(d,id)=>{
- if(!user){if(id)Object.assign(P(id),d,d.fa?{t:undefined,c:undefined}:{});else people.push({id:'p'+Date.now(),...d});save('mitupo.people',people);return true}
+ d.name=[d.first,d.sur].filter(Boolean).join(' ')||d.name||'';
+ if(!user){let nid=id;if(id)Object.assign(P(id),d,d.fa?{t:undefined,c:undefined}:{});else{nid='p'+Date.now()+Math.floor(Math.random()*1000);people.push({id:nid,...d})}save('mitupo.people',people);return nid}
  const c=REF.clans.find(c=>c.id===d.t),zid=c&&d.c?c.zv[keyOf(d.c)]:null;
- const row={family_id:fam,full_name:d.name,gender:d.g,father_id:d.fa?+d.fa:null,mother_id:d.mo?+d.mo:null,
+ const row={family_id:fam,full_name:d.name,first_name:d.first||null,surname:d.sur||null,gender:d.g,father_id:d.fa?+d.fa:null,mother_id:d.mo?+d.mo:null,
   clan_id:d.fa?null:(c?.db||null),chidawo_id:d.fa?null:(zid||null),chidawo_text:d.fa?null:(zid?null:(d.c||null))};
  for(const f of KF)row['kumusha_'+f]=(d.k&&d.k[f])||null;
  const r=id?await sb.from('people').update(row).eq('id',+id).select('id').single():await sb.from('people').insert(row).select('id').single();
@@ -346,7 +358,7 @@ const savePerson=async(d,id)=>{
  await sb.from('migrations').delete().eq('person_id',pid);
  const mrows=(d.mg||[]).map(m=>({person_id:pid,...Object.fromEntries(MF.map(f=>[f,f==='year_about'?(m[f]?+m[f]:null):(m[f]||null)])),step:m.step}));
  if(mrows.length){const e=await sb.from('migrations').insert(mrows);if(e.error)toast('Earlier homes not saved: '+e.error.message)}
- await loadPeople();return true};
+ await loadPeople();return String(pid)};
 const deletePerson=async id=>{
  if(!user){people=people.filter(p=>p.id!==id);for(const p of people){if(p.fa===id)p.fa=undefined;if(p.mo===id)p.mo=undefined}save('mitupo.people',people);return}
  const r=await sb.from('people').delete().eq('id',+id);if(r.error)toast('Could not delete: '+r.error.message);await loadPeople()};
@@ -474,7 +486,7 @@ const renderTree=()=>{const g=gens(),max=Math.max(0,...Object.values(g));let h='
  const canEdit=!user||!!fam;
  $('treeview').innerHTML=h||`<p class="small">${user&&!fam?'Start or join a family above to build your tree.':'No one here yet. Add the first person.'}</p>`;
  $('pform').hidden=!canEdit;$('resetrow').hidden=!!user;
- const opt=(sex,sel)=>`<option value="">${esc(t('not_in_tree'))}</option>`+people.filter(p=>p.g===sex&&p.id!==editing).map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('');
+ const opt=(sex,sel)=>`<option value="">${esc(t('not_in_tree'))}</option>`+people.filter(p=>p.g===sex&&p.id!==editing).map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('')+`<option value="__new">+ Add a new ${sex==='m'?'father':'mother'}</option>`;
  const cur=editing?P(editing)||{}:{};$('ff').innerHTML=opt('m',cur.fa);$('fm').innerHTML=opt('f',cur.mo);$('ft').innerHTML=tOpts(cur.t,t('choose'));
  const k=[$('k1').value||'p9',$('k2').value||'p11'],po=people.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
  $('k1').innerHTML=po;$('k2').innerHTML=po;if(P(k[0]))$('k1').value=k[0];if(P(k[1]))$('k2').value=k[1];else if(people[1])$('k2').value=people[1].id;
@@ -491,13 +503,18 @@ $('fpadd').addEventListener('click',()=>{const n=cap($('fpn').value.trim());cons
  const ex=praiseList(tid).find(x=>keyOf(x.name)===keyOf(n));const name=ex?ex.name:n;
  if(!ex&&!user){userPr.push({t:tid,name});save('mitupo.praise',userPr)}
  if(!formPr.includes(name))formPr.push(name);$('fpn').value='';renderPr();$('fhint').textContent=ex?hintFor(tid,name):`${name} will be saved as a suggestion for ${tname(tid)}.`});
-const updCd=()=>{const fa=P($('ff').value);$('ft').disabled=$('fc').disabled=!!fa;if(fa){const m=mut(fa);$('ft').value=m.t;$('fc').value=m.c}
+const updNew=()=>{const nf=$('ff').value==='__new',nm=$('fm').value==='__new';$('nfa').hidden=!nf;$('nmo').hidden=!nm;
+ for(const [sel,dl] of [['nfat','nfacl'],['nmot','nmocl']]){if(!$(sel).options.length)$(sel).innerHTML=tOpts('',t('choose'));const c=totems().find(c=>c.id===$(sel).value);$(dl).innerHTML=(c?c.cd:[]).map(x=>`<option value="${esc(x)}">`).join('')}
+ if(nf&&!$('nfas').value)$('nfas').value=$('fsn').value;
+ if(nf){$('ft').value=$('nfat').value;$('fc').value=$('nfac').value}};
+const updCd=()=>{updNew();const nf=$('ff').value==='__new';const fa=P($('ff').value);$('ft').disabled=$('fc').disabled=!!fa||nf;if(fa){const m=mut(fa);$('ft').value=m.t;$('fc').value=m.c}
  const c=totems().find(c=>c.id===$('ft').value);$('cdl').innerHTML=(c?c.cd:[]).map(x=>`<option value="${esc(x)}">`).join('');
  if(fa&&!formPr.length&&!editing)formPr=[...praiseOf(fa)];renderPr()};
-$('ff').addEventListener('change',updCd);$('ft').addEventListener('change',updCd);
+$('ff').addEventListener('change',updCd);$('fm').addEventListener('change',updNew);$('ft').addEventListener('change',updCd);
+for(const id of ['nfat','nfac'])$(id).addEventListener('change',updCd);for(const id of ['nmot'])$(id).addEventListener('change',updNew);
 const formFor=id=>{editing=id;const p=id?P(id):null;$('ftitle').textContent=p?t('edit')+' '+p.name:t('add_person');$('fsave').textContent=p?t('save'):t('add_person');$('fdel').hidden=!p;
  formPr=p?[...praiseOf(p)]:[];$('fhint').textContent=defHint;
- $('fn').value=p?p.name:'';$('fg').value=p?p.g:'m';$('fc').value=p?p.c||'':'';
+ $('fn').value=p?(p.first||p.name):'';$('fsn').value=p?(p.sur||''):'';for(const id of ['nfaf','nfas','nfac','nmof','nmos','nmoc'])$(id).value='';$('nfat').innerHTML=tOpts('',t('choose'));$('nmot').innerHTML=tOpts('',t('choose'));$('fg').value=p?p.g:'m';$('fc').value=p?p.c||'':'';
  const k=(p&&p.k)||{};$('kp').innerHTML=`<option value="">${esc(t('choose'))}</option>`+Object.keys(DISTRICTS).map(x=>`<option${x===k.province?' selected':''}>${esc(x)}</option>`).join('');
  $('kd').value=k.district||'';$('kc').value=k.chief||'';$('ks').value=k.sabhuku||'';$('kv').value=k.village||'';updDist();
  const mg=(p&&p.mg)||[];$('migs').innerHTML=[1,2,3].map(i=>{const m=mg.find(x=>x.step===i)||{};const v=f=>esc(m[f]??'');
@@ -514,13 +531,19 @@ const updDist=()=>{const pv=$('kp').value;$('kdl').innerHTML=(DISTRICTS[pv]||Obj
 $('kp').addEventListener('change',updDist);
 $('treeview').addEventListener('click',e=>{const b=e.target.closest('.pcard');if(b)formFor(b.dataset.id)});
 $('fnew').addEventListener('click',()=>formFor(null));
-$('pform').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const d={name:$('fn').value.trim(),g:$('fg').value,fa:$('ff').value||undefined,mo:$('fm').value||undefined,pr:[...formPr]};if(!d.name)return;
- if(!d.fa){d.t=$('ft').value;d.c=$('fc').value.trim()}
+$('pform').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const d={first:$('fn').value.trim(),sur:$('fsn').value.trim(),g:$('fg').value,fa:$('ff').value||undefined,mo:$('fm').value||undefined,pr:[...formPr]};if(!d.first){toast('Type a first name.');return}
+ const nf=d.fa==='__new',nm=d.mo==='__new';
+ if(nf&&!$('nfaf').value.trim()){toast("Type the father's first name.");return}
+ if(nm&&!$('nmof').value.trim()){toast("Type the mother's first name.");return}
+ if(!d.fa||nf){d.t=$('ft').value;d.c=$('fc').value.trim()}
  d.k={village:$('kv').value.trim(),sabhuku:$('ks').value.trim(),chief:$('kc').value.trim(),district:$('kd').value.trim(),province:$('kp').value};
  d.mg=[...document.querySelectorAll('#migs .mig')].map(el=>{const m={step:+el.dataset.step};for(const i of el.querySelectorAll('[data-f]'))m[i.dataset.f]=i.value.trim();return m}).filter(m=>MF.some(f=>m[f]));
  for(const m of d.mg)if(m.year_about&&!(+m.year_about>=1000&&+m.year_about<=2100)){toast('Check the year for earlier home '+m.step+'.');return}
- busy=true;$('fsave').disabled=true;const ok=await savePerson(d,editing);busy=false;$('fsave').disabled=false;
- if(ok){toast(`${d.name} saved.`);formFor(null);renderTotems()}});
+ busy=true;$('fsave').disabled=true;let ok=true;
+ if(nf){const fid=await savePerson({first:$('nfaf').value.trim(),sur:$('nfas').value.trim(),g:'m',t:$('nfat').value,c:$('nfac').value.trim(),pr:[...formPr],k:d.k,mg:d.mg},null);if(fid){d.fa=fid;d.t=undefined;d.c=undefined;d.pr=[];d.k={};d.mg=[]}else ok=false}
+ if(ok&&nm){const mid=await savePerson({first:$('nmof').value.trim(),sur:$('nmos').value.trim(),g:'f',t:$('nmot').value,c:$('nmoc').value.trim(),pr:[]},null);if(mid)d.mo=mid;else ok=false}
+ if(ok)ok=await savePerson(d,editing);busy=false;$('fsave').disabled=false;
+ if(ok){toast(`${d.name} saved${nf||nm?' with '+[nf?'father':'',nm?'mother':''].filter(Boolean).join(' and '):''}.`);formFor(null);renderTotems()}});
 let delArm=false;$('fdel').addEventListener('click',async e=>{if(!delArm){delArm=true;e.target.textContent='Tap again to delete';setTimeout(()=>{delArm=false;e.target.textContent=t('delete')},4000);return}
  delArm=false;e.target.textContent=t('delete');await deletePerson(editing);formFor(null)});
 let resetArm=false;$('treset').addEventListener('click',e=>{if(!resetArm){resetArm=true;e.target.textContent='Tap again to replace your tree';return}resetArm=false;e.target.textContent='Reset to sample family';people=SAMPLE.map(p=>({...p}));save('mitupo.people',people);formFor(null)});
